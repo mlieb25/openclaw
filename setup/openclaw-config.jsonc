@@ -1,0 +1,86 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// AIaaS — OpenClaw Reference Configuration (Prototype — Free/Local Models)
+// Copy relevant sections to ~/.openclaw/openclaw.json after onboarding.
+// This is a JSONC file (JSON with comments) — strip comments before use.
+// ─────────────────────────────────────────────────────────────────────────────
+{
+  // ── Gateway ────────────────────────────────────────────────────────────
+  // SECURITY: Always bind to 127.0.0.1 unless behind Tailscale/VPN.
+  "gateway": {
+    "bind": "127.0.0.1",
+    "port": 18789,
+    "auth": {
+      // Set a strong password. The onboarding wizard will prompt for this.
+      // "password": "YOUR_GATEWAY_PASSWORD_HERE"
+    }
+  },
+
+  // ── Models ─────────────────────────────────────────────────────────────
+  // Prototype: Use Ollama (free, local).
+  // Future: Add Anthropic Claude for the paid version.
+  "providers": {
+    "ollama": {
+      "baseUrl": "http://127.0.0.1:11434"
+    }
+    // ── Uncomment for Phase 2 (paid models) ──
+    // "anthropic": {
+    //   "apiKey": "${ANTHROPIC_API_KEY}"
+    // }
+    // "openai": {
+    //   "apiKey": "${OPENAI_API_KEY}"
+    // }
+  },
+
+  // ── Agent Defaults ─────────────────────────────────────────────────────
+  "agents": {
+    "defaults": {
+      "maxConcurrent": 2,
+      // Good free models: "llama3.1:8b", "mistral", "qwen2.5:7b", "gemma2:9b"
+      // For coding: "deepseek-coder-v2:16b" or "codellama:13b"
+      "model": "llama3.1:8b",
+      "maxTokens": 4096
+    }
+  },
+
+  // ── Tools ──────────────────────────────────────────────────────────────
+  "tools": {
+    // Web search — using DuckDuckGo (free, no API key needed)
+    "web": {
+      "search": {
+        "provider": "duckduckgo"
+      }
+    },
+    // Code execution sandbox
+    "exec": {
+      "enabled": true,
+      "approvals": {
+        "mode": "auto"
+      }
+    },
+    // Browser automation
+    "browser": {
+      "enabled": true
+    }
+  },
+
+  // ── Messages & Queue ───────────────────────────────────────────────────
+  "messages": {
+    "queue": {
+      "mode": "collect",
+      "debounceMs": 1000,
+      "cap": 20,
+      "drop": "summarize"
+    }
+  },
+
+  // ── Heartbeat ──────────────────────────────────────────────────────────
+  "heartbeat": {
+    "enabled": true,
+    "intervalMs": 300000
+  },
+
+  // ── Cron ───────────────────────────────────────────────────────────────
+  "cron": {
+    "enabled": true
+  }
+}
